@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102522">
+  <meta name="description" content="A transparent, local-first browser permission check for Android devices.">
+  <title>Permission Lens — Android browser security check</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top" aria-label="Permission Lens home"><span class="brand-mark">◉</span> Permission Lens</a><span class="local-tag">Runs in your browser</span></header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">ANDROID · BROWSER PERMISSIONS</p>
+      <h1>See what this browser<br>can access.</h1>
+      <p class="lede">A small, transparent check of this browser’s security context and permission controls. Nothing is uploaded.</p>
+      <button id="refresh" class="secondary">Refresh checks <span aria-hidden="true">↻</span></button>
+    </section>
+    <section class="panel" aria-labelledby="status-title">
+      <div class="panel-heading"><div><p class="eyebrow">DEVICE CHECK</p><h2 id="status-title">Browser readiness</h2></div><span class="live-dot" aria-hidden="true"></span></div>
+      <div id="checks" class="checks" aria-live="polite"></div>
+    </section>
+    <section class="panel camera-panel" aria-labelledby="camera-title">
+      <p class="eyebrow">EXPLICIT CAMERA TEST</p><h2 id="camera-title">Try the camera permission</h2>
+      <p class="body-copy">Nothing happens until you press the button. Android and your browser will ask for permission. The preview stays on this page and is never recorded or sent.</p>
+      <button id="camera-start" class="primary">Ask to use camera</button>
+      <div id="camera-result" class="camera-result" aria-live="polite">Camera has not been requested.</div>
+      <video id="preview" playsinline autoplay muted hidden></video>
+      <button id="camera-stop" class="text-button" hidden>Stop camera</button>
+    </section>
+    <section class="grid">
+      <article class="info-card"><span class="card-icon">✳</span><h2>About chats</h2><p>Web pages cannot read messages from WhatsApp, SMS, or other apps. This checker uses no chat data. Review each messaging app’s own permissions and privacy settings in Android Settings.</p></article>
+      <article class="info-card"><span class="card-icon">⌁</span><h2>What this can tell you</h2><p>It checks browser capabilities and the permission state reported for this site. It cannot inspect other apps, prove a phone is malware-free, or replace Android’s system privacy dashboard.</p></article>
+    </section>
+    <section class="privacy"><span class="lock">▣</span><div><h2>Private by design</h2><p>This page has no analytics, network calls, storage, or tracking. Camera access is opt-in and ends when you stop it or leave the page.</p></div></section>
+    <footer><span>Permission Lens · Open source security demo</span><a href="https://developer.android.com/privacy-and-security/permissions" rel="noreferrer">Android permission guidance ↗</a></footer>
+  </main>
+</body>
+</html>
